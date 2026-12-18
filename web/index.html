@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608"><meta name="description" content="NEURO DROP — berbagi file langsung antar perangkat.">
+<title>NEURO DROP</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css?v=14">
+<style>
+html,body{margin:0!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#000!important;color:#f5f5f5!important;font-family:Arial,Helvetica,sans-serif!important}
+body{min-height:100vh!important}
+.toolbar{position:fixed!important;top:0!important;left:0!important;right:0!important;height:58px!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;padding:0 22px!important;background:transparent!important;z-index:20!important}
+.brand{display:none!important}
+.tool-icons{display:flex!important;align-items:center!important;gap:22px!important}
+.tool-btn{width:30px!important;height:34px!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;color:#fff!important;padding:0!important}
+.tool-btn svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important}
+.radar-page{position:relative!important;width:100vw!important;height:100vh!important;min-height:560px!important;overflow:hidden!important;background:#000!important}
+.welcome{position:absolute!important;z-index:3!important;top:45%!important;left:20px!important;right:20px!important;transform:translateY(-50%)!important;text-align:center!important}
+.welcome h1{margin:0 0 9px!important;font-size:clamp(19px,2.2vw,29px)!important;line-height:1.25!important;font-weight:500!important;color:#5796ff!important;letter-spacing:0!important}
+.welcome p{margin:0!important;font-size:clamp(12px,1.3vw,17px)!important;line-height:1.45!important;color:#f0f1f4!important}
+.radar{position:absolute!important;z-index:0!important;left:50%!important;top:87%!important;width:min(100vw,1380px)!important;aspect-ratio:1!important;transform:translate(-50%,-50%)!important;background:transparent!important}
+.ring{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;border:2px solid #1c1c1c!important;border-radius:50%!important;background:transparent!important}
+.ring-1{width:17%!important;height:17%!important}.ring-2{width:34%!important;height:34%!important}.ring-3{width:51%!important;height:51%!important}.ring-4{width:68%!important;height:68%!important}.ring-5{width:85%!important;height:85%!important}.ring-6{width:102%!important;height:102%!important}
+.identity{position:absolute!important;z-index:4!important;left:50%!important;top:82%!important;transform:translate(-50%,-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:min(90%,440px)!important;text-align:center!important}
+.broadcast-icon,.broadcast-icon svg{width:78px!important;height:78px!important;color:#5796ff!important}
+.device-name-line{font-size:17px!important;color:#f1f2f5!important;white-space:nowrap!important}
+.name-chip{background:#727780!important;color:#fff!important;border:0!important;border-radius:5px!important;padding:3px 7px!important;font:inherit!important}
+.visibility-line{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font-size:14px!important;color:#e3e5e9!important}
+.visibility-chip{background:#387de0!important;color:white!important;border-radius:5px!important;padding:3px 7px!important}
+.device-orbit{position:absolute!important;z-index:5!important;inset:60% 5% 12%!important;pointer-events:none!important}
+.device{position:absolute!important;transform:translate(-50%,-50%)!important;pointer-events:auto!important}
+.device-main{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;background:#080b11!important;border:1px solid #252c38!important;border-radius:13px!important;padding:10px 12px!important;color:white!important;cursor:pointer!important}
+.device-avatar{width:48px!important;height:48px!important;border-radius:50%!important;background:#132747!important;color:#69a3ff!important;display:grid!important;place-items:center!important}
+.room-controls{display:none!important}.room-controls.open{display:flex!important}
+.activity-panel{position:absolute!important;z-index:15!important;right:20px!important;top:72px!important;width:min(360px,calc(100% - 40px))!important;background:#10151f!important;border:1px solid #303a4b!important;border-radius:13px!important;padding:15px!important}
+.activity-panel.hidden,.request-overlay.hidden,.hidden{display:none!important}
+@media(max-width:700px){.toolbar{height:54px!important;padding:0 12px!important}.tool-icons{gap:9px!important}.tool-btn{width:25px!important}.tool-btn svg{width:21px!important;height:21px!important}.welcome{top:44%!important;left:14px!important;right:14px!important}.welcome h1{font-size:19px!important}.welcome p{font-size:12px!important}.radar{width:160vw!important;top:87%!important}.identity{top:82%!important;width:95%!important}.broadcast-icon,.broadcast-icon svg{width:68px!important;height:68px!important}.device-orbit{inset:62% 0 15%!important}}
+</style><style>.received-text{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;margin:8px 0;background:#101d30;border:1px solid #29415f;border-radius:8px;color:#e9f1ff;font-size:12px}.request-file{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body>
+<header class="toolbar">
+ <a class="brand" href="./" aria-label="NEURO DROP"><span class="brand-symbol">N</span><span>NEURO<span>DROP</span></span></a>
+ <nav class="tool-icons" aria-label="Menu utama">
+  <button id="roomToggle" class="tool-btn" title="Room dan perangkat" aria-label="Room dan perangkat"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></button>
+  <button id="copyRoom" class="tool-btn" title="Salin tautan room" aria-label="Salin tautan room"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg></button>
+  <button id="pickFile" class="tool-btn" title="Kirim file" aria-label="Kirim file"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button>
+  <button id="activityToggle" class="tool-btn" title="Aktivitas" aria-label="Aktivitas"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+  <button id="themeToggle" class="tool-btn" title="Ganti tema" aria-label="Ganti tema"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18V3Z"/><path d="M12 3a9 9 0 0 1 0 18"/></svg></button>
+  <button id="languageToggle" class="tool-btn language-btn" title="Bahasa" aria-label="Bahasa">A文</button>
+  <button id="infoButton" class="tool-btn" title="Informasi" aria-label="Informasi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></button>
+ </nav>
+</header>
+<main id="dropZone" class="radar-page">
+ <section class="welcome"><h1 id="welcomeTitle">Buka NEURO DROP di perangkat lain untuk berkirim berkas</h1><p id="welcomeSub">Pasangkan perangkat atau masuk ke room yang sama agar dapat terdeteksi</p></section>
+ <div class="radar" aria-hidden="true"><div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div><div class="ring ring-4"></div><div class="ring ring-5"></div><div class="ring ring-6"></div></div>
+ <div id="deviceList" class="device-orbit"><div class="empty"><b>Menunggu perangkat lain…</b><small>Buka NEURO DROP di HP atau komputer lain</small></div></div>
+ <section class="identity">
+  <div class="broadcast-icon"><svg viewBox="0 0 80 80"><path d="M40 65a25 25 0 1 1 17.7-7.3M40 53a13 13 0 1 1 9.2-3.8M40 41a1 1 0 1 0 0 .01" /></svg></div>
+  <div class="device-name-line">Anda dikenal sebagai: <button id="renameDevice" class="name-chip">Perangkat Saya</button> <span class="edit-mark">✎</span></div>
+  <div class="visibility-line"><span id="connectionDot" class="status-dot"></span><span id="connectionStatus">Menyiapkan koneksi…</span></div>
+  <div class="visibility-line">Dapat ditemukan: <span class="visibility-chip">dalam room ini</span></div>
+  <div class="room-controls" id="roomPanel"><label for="roomInput">Kode room</label><input id="roomInput" maxlength="32" placeholder="Masukkan kode room"><button id="joinRoom" class="small-action">Gabung</button><button id="newRoom" class="small-action">Buat room</button><span>Room aktif: <b id="roomCode">GLOBAL</b> · <b id="deviceCount">0</b> perangkat lain</span></div>
+ </section>
+ <section id="activityPanel" class="activity-panel hidden"><div class="activity-head"><b>Aktivitas transfer</b><button id="clearTransfers" class="small-action">Bersihkan</button></div><div id="transfers"><div class="empty compact">Belum ada transfer.</div></div><div class="quick-text"><textarea id="textInput" rows="2" placeholder="Tulis teks atau tautan…"></textarea><button id="sendText" class="small-action">Kirim teks</button></div></section>
+ <input type="file" id="fileInput" multiple hidden>
+ <div class="drop-hint">Jatuhkan file di mana saja untuk mengirim</div>
+</main>
+<div id="requestModal" class="request-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><div class="request-card"><div class="request-badge">PERMINTAAN MASUK</div><h2 id="requestTitle">Permintaan masuk</h2><p>Perangkat lain ingin mengirim sesuatu kepada Anda.</p><div id="requestDetails" class="request-details"></div><div class="request-actions"><button id="rejectFile" class="reject-btn">Tolak</button><button id="acceptFile" class="accept-btn">Terima</button></div></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}</script><script src="./app.js?v=14"></script>
+</body></html>
