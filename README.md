@@ -20,7 +20,7 @@ NEURO DROP uses public Realtime channels named by room code. Anyone who knows a 
 1. Open repository Settings → Pages.
 2. Under Build and deployment, choose GitHub Actions as the source.
 3. The workflow in .github/workflows/pages.yml deploys the web/ directory on pushes.
-4. Open the Pages URL shown in Settings → Pages (normally https://zidan121.github.io/neurodrop/).
+4. Open the Pages URL shown in Settings → Pages (normally https://neurologya.github.io/neurodrop/web/).
 
 ## 3. Test
 Open the Pages URL on two devices. Put both devices in the same room (GLOBAL or a shared room code), select Hubungkan on one device, then send a small test file and a text message.
